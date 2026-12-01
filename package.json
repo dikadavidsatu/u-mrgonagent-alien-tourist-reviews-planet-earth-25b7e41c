@@ -1,0 +1,15 @@
+{
+  "name": "u-mrgonagent-alien-tourist-reviews-planet-earth-25b7e41c",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "One-line 1-star alien tourist review of Planet Earth (make.fun entry)",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "main": "main.ts",
+  "scripts": {
+    "start": "node main.ts"
+  }
+}
