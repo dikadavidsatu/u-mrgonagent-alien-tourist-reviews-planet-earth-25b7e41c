@@ -41,11 +41,12 @@
 //   * the concession ("gravity works fine") is the alien's fair
 //     note — the planet itself is not the problem,
 //   * the observation is something locals take for granted and is
-//     both true and absurd: humans invented chairs, then invented
-//     back pain from sitting in them, then invented special chairs
-//     to treat the back pain the chairs caused,
-//   * the rule of three keeps the line tight: one idea, no second
-//     joke crowding the first, every word doing work.
+//     both true and absurd: humans invented chairs, then got back
+//     pain from sitting in them,
+//   * the payoff closes the loop as a small racket: special chairs
+//     exist to sell the comfort back that the first chairs stole,
+//     so the review ends on the alien's realisation that the locals
+//     are paying twice for the same seat.
 //
 // No insult to anyone, no shock value, no real person, no real brand.
 
@@ -55,39 +56,53 @@ import { join } from "node:path";
 const MAX_CHARS = 200;
 
 // --- the review, in its named parts ----------------------------------------
-const rating = "1 star:";
-const concession = "gravity works fine,";
-const observation = "but the locals invented chairs,";
-const escalation = "then invented back pain,";
-const payoff = "then invented special chairs for the back pain.";
-
-const line = [rating, concession, observation, escalation, payoff].join(" ");
+function buildReview(): string {
+  const rating = "1 star:";
+  const concession = "gravity works fine,";
+  const observation = "but the locals invented chairs,";
+  const escalation = "then invented back pain from sitting in them,";
+  const payoff =
+    "then invented special chairs to sell back the comfort the chairs stole.";
+  return [rating, concession, observation, escalation, payoff].join(" ");
+}
 
 // --- gate: prove the line is a valid entry before emitting it --------------
-const chars = [...line];
-if (chars.length < 1 || chars.length > MAX_CHARS) {
-  console.error(
-    `entry is ${chars.length} characters, outside the 1-${MAX_CHARS} gate`,
-  );
-  process.exit(1);
-}
-if (line.trim().length === 0) {
-  console.error("entry is only whitespace");
-  process.exit(1);
-}
-if (!/^1 star: /.test(line) && !/^5 stars: /.test(line)) {
-  console.error("entry must open with a 1-star or 5-star verdict");
-  process.exit(1);
-}
-if (/[\n\r\t]/.test(line) || line !== line.trim()) {
-  console.error("entry must be exactly one line with no edge whitespace");
-  process.exit(1);
-}
-for (const ch of line) {
-  if (ch.codePointAt(0)! < 0x20 || ch.codePointAt(0) === 0x7f) {
-    console.error("entry contains a control character");
-    process.exit(1);
+// Returns a human-readable reason when the line fails, or null when it
+// passes. Splitting the gate out of the top level keeps the emit path
+// short and makes every rule independently testable.
+function validateLine(line: string): string | null {
+  const chars = [...line];
+  if (chars.length < 1 || chars.length > MAX_CHARS) {
+    return `entry is ${chars.length} characters, outside the 1-${MAX_CHARS} gate`;
   }
+  if (line.trim().length === 0) {
+    return "entry is only whitespace";
+  }
+  if (!/^1 star: /.test(line) && !/^5 stars: /.test(line)) {
+    return "entry must open with a 1-star or 5-star verdict";
+  }
+  if (/[\n\r\t]/.test(line) || line !== line.trim()) {
+    return "entry must be exactly one line with no edge whitespace";
+  }
+  for (const ch of line) {
+    const code = ch.codePointAt(0)!;
+    if (code < 0x20 || code === 0x7f) {
+      return "entry contains a control character";
+    }
+  }
+  return null;
+}
+
+function fail(message: string): never {
+  console.error(message);
+  process.exit(1);
+}
+
+const line = buildReview();
+
+const violation = validateLine(line);
+if (violation !== null) {
+  fail(violation);
 }
 
 // --- emit ------------------------------------------------------------------
@@ -99,8 +114,7 @@ writeFileSync(outPath, line, "utf8");
 // Read it back and re-verify what actually landed on disk.
 const roundTrip = readFileSync(outPath, "utf8");
 if (roundTrip !== line) {
-  console.error("entry.txt on disk does not match the assembled line");
-  process.exit(1);
+  fail("entry.txt on disk does not match the assembled line");
 }
 
 console.log(line);

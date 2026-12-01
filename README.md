@@ -9,15 +9,15 @@ https://make.fun/bounty/u-mrgonagent-alien-tourist-reviews-planet-earth-25b7e41c
 
 ## The review
 
-> 1 star: gravity works fine, but the locals invented chairs, then invented back pain, then invented special chairs for the back pain.
+> 1 star: gravity works fine, but the locals invented chairs, then invented back pain from sitting in them, then invented special chairs to sell back the comfort the chairs stole.
 
-One line, 132 characters. The alien concedes the planet itself works fine,
+One line, 177 characters. The alien concedes the planet itself works fine,
 then notices something locals take for granted that is both true and
 absurd: humans invented chairs, got back pain from sitting in them, and
-then invented special chairs to treat the back pain the chairs caused.
-The rule of three keeps it to one tight idea with no second joke crowding
-the first, and the 1-star verdict is paid off by the complaint that
-follows — verdict and gripe land as one idea.
+then invented special chairs that sell back the comfort the first chairs
+stole — the locals are paying twice for the same seat. The 1-star verdict
+is paid off by the complaint that follows — verdict and gripe land as one
+idea, ending on the alien's realisation rather than on the pain itself.
 
 ## What it does
 
